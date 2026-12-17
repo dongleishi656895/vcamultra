@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VCamUltra iOS v0.1.231: 1080p60 Jailbreak Virtual Camera &amp; OBS USB Bridge | VCamUltra Blog</title>
+  <meta name="description" content="Complete Day 1 bilingual guide to VCamUltra iOS v0.1.231 (Dopamine Rootless &amp; RootHide) and OBS Portable Studio v2.0: 1080p60 virtual camera, usbmuxd zero-latency USB streaming, multi-slot live control, and iPhone XR/11 compatibility.">
+  <link rel="canonical" href="https://dongleishi656895.github.io/vcamultra/blog/day-01-vcamultra-ios-v0-1-231-overview.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="VCamUltra iOS v0.1.231: 1080p60 Jailbreak Virtual Camera &amp; OBS USB Bridge">
+  <meta property="og:description" content="1080p60 virtual camera, OBS USB (usbmuxd) zero-latency bridge, 4-slot live control, and Dopamine Rootless / RootHide verified setup.">
+  <meta property="og:url" content="https://dongleishi656895.github.io/vcamultra/blog/day-01-vcamultra-ios-v0-1-231-overview.html">
+  <meta property="og:image" content="https://dongleishi656895.github.io/vcamultra/assets/images/cover_roothide_en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "VCamUltra iOS v0.1.231: 1080p60 Jailbreak Virtual Camera & OBS USB Bridge",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-18",
+        "author": { "@type": "Organization", "name": "VCamUltra Official" },
+        "image": [
+          "https://dongleishi656895.github.io/vcamultra/assets/images/cover_roothide_en.png",
+          "https://dongleishi656895.github.io/vcamultra/assets/images/highlight_01_floating_hud_v01231.png",
+          "https://dongleishi656895.github.io/vcamultra/assets/images/highlight_05_obs_usb_streaming.png"
+        ],
+        "mainEntityOfPage": "https://dongleishi656895.github.io/vcamultra/blog/day-01-vcamultra-ios-v0-1-231-overview.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which iOS versions work with VCamUltra iOS v0.1.231?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rootless supports Dopamine /var/jb on 15.0 <= iOS < 26.1; RootHide supports Dopamine-RootHide arm64e on iOS 15.0 - 18.7.1. iOS 18.7.2+, iOS 26.1+, iOS 27.x, Rootful, and TrollStore-only setups are unsupported."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does VCamUltra include a free trial before purchasing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. New devices automatically receive a 60-minute full-featured free trial upon email registration inside the app, with automatic physical camera restore when logged out or offline for more than 45 seconds."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../">VCam<span>Ultra</span> iOS</a>
+      <nav class="nav-links">
+        <a href="../">Home (EN)</a>
+        <a href="../zh/">中文官网</a>
+        <a href="./">Blog</a>
+        <a href="../#downloads">Sileo Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="hero" style="border-top:none;">
+      <div class="container" style="max-width:860px;">
+        <span class="badge">Day 01 · L1 Bilingual Technical Overview · 2026-12-17</span>
+        <h1>VCamUltra iOS v0.1.231: 1080p60 Jailbreak Virtual Camera &amp; OBS USB (<code>usbmuxd</code>) Bridge</h1>
+        <p class="lead">A technical breakdown of VCamUltra iOS v0.1.231 and VCamUltra OBS Portable Studio v2.0 for jailbroken iOS devices (Dopamine Rootless &amp; RootHide), covering real-time 1080p60 video injection, multi-slot broadcast control, and deterministic mobile multimedia QA workflows.</p>
+
+        <figure style="margin:24px 0;">
+          <img src="../assets/images/cover_roothide_en.png" alt="VCamUltra iOS v0.1.231 Overview" style="width:100%;border-radius:14px;border:1px solid #243047;">
+        </figure>
+
+        <h2>1. Why VCamUltra v0.1.231 Exists (English Overview)</h2>
+        <p>Mobile multimedia developers, live-stream producers, and QA engineers frequently need repeatable, high-framerate camera inputs on real iOS hardware without relying on fragile Wi-Fi screen mirroring. <strong>VCamUltra iOS v0.1.231</strong> runs natively inside genuine <strong>Dopamine Rootless (<code>/var/jb</code>)</strong> and <strong>Dopamine-RootHide (<code>arm64e</code>)</strong> environments with <code>ellekit</code> and <code>ldid</code>, injecting true <strong>1080p60</strong> video streams directly into the iOS camera pipeline.</p>
+        <ul>
+          <li><strong>4-Slot Hot-Swap &amp; Floating HUD</strong>: Switch seamlessly between preloaded video slots, adjust scale and screen position live, and tune dynamic motion/shake and color-sampled fill lighting on the fly.</li>
+          <li><strong>Zero-Latency OBS USB (<code>usbmuxd</code>) Bridge</strong>: Pair with <strong>VCamUltra OBS Portable Studio v2.0</strong> on Windows (<code>270,240,414</code> bytes) featuring built-in Apple USB driver diagnostics, <code>1920×1080</code> portrait transpose, SEI orientation auto-correction, and automatic dynamic key pairing over USB.</li>
+          <li><strong>Account-Direct Licensing &amp; Safe Fallback</strong>: No redeem codes required. New devices get an automatic <strong>60-minute full-featured free trial</strong> upon email sign-up. Each account binds 1 iOS device (hardware ECID) + 1 Windows OBS PC, and automatically restores the native physical camera if logged out or offline for &gt;45 seconds.</li>
+        </ul>
+
+        <figure style="margin:24px 0;">
+          <img src="../assets/images/highlight_01_floating_hud_v01231.png" alt="VCamUltra v0.1.231 Floating HUD" style="width:100%;border-radius:14px;border:1px solid #243047;">
+        </figure>
+
+        <h2>2. Verified Hardware &amp; Pitfall Checklist</h2>
+        <p>Before installing or sourcing a test device, verify exact native iOS versions in <em>Settings &rarr; General &rarr; About</em>:</p>
+        <ul>
+          <li><strong>iPhone XR (A12, verified)</strong>: Recommended <code>iOS 17.0 – 17.7.2</code> or <code>iOS 18.0 – 18.7.1</code> (verified on iOS 18.6 Rootless).</li>
+          <li><strong>iPhone 11 / 11 Pro / 11 Pro Max (A13, verified)</strong>: Recommended <code>iOS 18.0 – 18.7.1</code>, <code>iOS 26.0 / 26.0.1</code>, or <code>iOS 17.0 – 17.7.2</code>.</li>
+          <li><strong>Strictly Unsupported</strong>: <code>iOS 18.7.2+</code> (including 18.7.5 / 18.7.8 / 18.7.10 / 18.7.12), <code>iOS 26.1+</code>, <code>iOS 27.x</code>, Rootful jailbreaks, and TrollStore-only environments.</li>
+        </ul>
+
+        <h2>3. 中文核心要点与实操避坑（Chinese Summary）</h2>
+        <p><strong>VCamUltra iOS v0.1.231</strong> 同步提供 Rootless（<code>iphoneos-arm64</code>，<code>15.0 &le; iOS &lt; 26.1</code>）与 Dopamine-RootHide（<code>iphoneos-arm64e</code>，<code>iOS 15.0 ~ 18.7.1</code>）两套官方正式包。配合 Windows 端免安装便携包 <strong>OBS Portable Studio v2.0</strong>，通过 <code>usbmuxd</code> USB 有线直连即可稳定输出 1080p60 画面，告别无线投屏的带宽抖动与黑边拉伸。</p>
+        <ul>
+          <li><strong>安装避坑</strong>：务必确认已安装 <code>ellekit</code> 与 <code>ldid</code>；若安装后桌面未刷新图标，可在终端执行 <code>uicache -p /var/jb/Applications/VCAMUltra.app</code> 后注销（Respring）。</li>
+          <li><strong>SHA-256 核验</strong>：安装前请核对官方指纹——Rootless 版 <code>fb9e17d6...3235b89</code>、RootHide 版 <code>d5b2497f...3fc248b</code>、OBS 便携版 <code>c02247c5...294d7976</code>。</li>
+        </ul>
+
+        <figure style="margin:24px 0;">
+          <img src="../assets/images/highlight_05_obs_usb_streaming.png" alt="OBS Portable v2.0 USB Streaming" style="width:100%;border-radius:14px;border:1px solid #243047;">
+        </figure>
+
+        <div class="card" style="margin-top:28px;">
+          <h3>Official Resources / 官方直达入口</h3>
+          <ul>
+            <li><strong>Official Website / 官网首页</strong>: <a href="../">English</a> · <a href="../zh/">中文官网</a></li>
+            <li><strong>Sileo / Zebra Repo</strong>: <a href="sileo://source/https://dongleishi656895.github.io/vcamultra/">One-Click Add to Sileo</a> (<code>https://dongleishi656895.github.io/vcamultra/</code>)</li>
+            <li><strong>OneDrive Full Bundle / 一站式资料包</strong>: <a href="https://1drv.ms/f/c/15FA23FDD4BFA19F/IgBB3TOZDXM5QYIIH-xUQNj5AYfFMdYkNYlHqSgi-72ZP44?e=mvFEZ1" target="_blank" rel="noopener">Primary 主线路</a> · <a href="https://1drv.ms/f/c/dc30489ec882d23e/IgAsL6U5-HJVTYCk8uEaC4-lAeDq2ibIwDoVVxjUSFnVCKs?e=pAOgdV" target="_blank" rel="noopener">Backup 备用线路</a></li>
+            <li><strong>Video Tutorials / 官方视频教程</strong>: <a href="https://youtu.be/ystJyCDZ21Q?si=HFzPBvQMEVEEV1NT" target="_blank" rel="noopener">YouTube (EN)</a> · <a href="https://youtu.be/Y2zySQZPMrE?si=BmHzpoKx58ezgeVl" target="_blank" rel="noopener">YouTube (ZH)</a> · <a href="https://www.bilibili.com/video/BV1SemdzVEBH/" target="_blank" rel="noopener">Bilibili (B站)</a></li>
+            <li><strong>60-Min Free Trial &amp; Storefront / 60 分钟免费试用与收银台</strong>: <a href="https://pay.huisuyun.online/buy?project=920a296i&amp;lang=en" target="_blank" rel="noopener">Global USDT (EN)</a> · <a href="https://pay.huisuyun.online/buy?project=920a296i&amp;lang=zh" target="_blank" rel="noopener">CNY &amp; USDT (ZH)</a></li>
+            <li><strong>Official Telegram &amp; Support</strong>: <a href="https://t.me/TD168168Z1" target="_blank" rel="noopener">https://t.me/TD168168Z1</a> · <code>dongleishi656895@outlook.com</code></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>&copy; 2026 VCamUltra Official</div>
+      <div><a href="../">English</a> · <a href="../zh/">中文</a> · <a href="./">Blog</a></div>
+    </div>
+  </footer>
+</body>
+</html>
