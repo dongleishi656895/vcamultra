@@ -1,0 +1,37 @@
+Package: com.vcamultra.ios
+Name: VCAMUltra
+Version: 0.1.231
+Architecture: iphoneos-arm64
+Maintainer: VCAMUltra Development
+Author: VCAMUltra Development
+Section: Tweaks
+Priority: optional
+Depends: firmware (>= 15.0), firmware (<< 26.1), ellekit, ldid
+Installed-Size: 24220
+Filename: debs/com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb
+Size: 15511482
+MD5sum: 9b5be0292f9543d3ca3beef47d40cc80
+SHA1: b2e74ba30c64dbb0d4a64bceef121d5dbbd7ccc8
+SHA256: fb9e17d6c256e358d0afbf1333f43f90565dae562cf53682e4d4a6a743235b89
+Description: Offline virtual camera engine for rootless iOS 15.0 - 26.0.1.
+Icon: https://dongleishi656895.github.io/vcamultra/assets/images/app-icon.png
+SileoDepiction: https://dongleishi656895.github.io/vcamultra/depictions/com.vcamultra.ios.json
+
+Package: com.vcamultra.ios
+Name: VCAMUltra
+Version: 0.1.231
+Architecture: iphoneos-arm64e
+Maintainer: VCAMUltra Development
+Author: VCAMUltra Development
+Section: Tweaks
+Priority: optional
+Depends: firmware (>= 15.0), firmware (<< 26.1), ellekit, ldid
+Installed-Size: 24268
+Filename: debs/com.vcamultra.ios_0.1.231_iphoneos-arm64e-roothide-release.deb
+Size: 15520692
+MD5sum: dd14e8237d6eeaeb3493b585c4c35e8b
+SHA1: 2e3b7cf6dd9ce34cd8000ea811a7ef5efc89b5ef
+SHA256: d5b2497f741043aabcde2900df8558eb7ab20d0a76ef6c12cb858af5e3fc248b
+Description: Offline virtual camera engine for RootHide iOS 15.0 - 26.0.1.
+Icon: https://dongleishi656895.github.io/vcamultra/assets/images/app-icon.png
+SileoDepiction: https://dongleishi656895.github.io/vcamultra/depictions/com.vcamultra.ios.json

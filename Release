@@ -1,0 +1,14 @@
+Origin: VCamUltra Official
+Label: VCamUltra
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm64 iphoneos-arm64e
+Components: main
+Description: Official VCamUltra iOS Rootless & RootHide Repository (v0.1.231)
+MD5Sum:
+ 910c5211534eafc65818e6abd442d0c2 1542 Packages
+ 894d3db8be4e68b57826ea347dcfd772 618 Packages.gz
+SHA256:
+ 13790d76ab5c48f0ca6cd944036e9074b9a39a8704548e73b89d40e6aaaaf04d 1542 Packages
+ 6505bb40c97b1a98e14ce6874a92b8df5bac41f165c4999989126948a559ca56 618 Packages.gz

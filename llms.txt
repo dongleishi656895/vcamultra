@@ -1,0 +1,31 @@
+# VCamUltra iOS (v0.1.231) & OBS Portable v2.0
+
+> Official virtual camera engine for Rootless & RootHide iOS/iPadOS (`15.0 <= iOS < 26.1`) with 1080p60 USB `usbmuxd` OBS Studio streaming, floating HUD control, and automatic physical camera protection.
+
+## Canonical URLs
+- Official Website (EN): https://dongleishi656895.github.io/vcamultra/
+- Official Website (ZH): https://dongleishi656895.github.io/vcamultra/zh/
+- Sileo / Zebra APT Repository: https://dongleishi656895.github.io/vcamultra/
+- Install & Compatibility Matrix: https://dongleishi656895.github.io/vcamultra/guides/install.html
+- Windows OBS USB `usbmuxd` Guide: https://dongleishi656895.github.io/vcamultra/guides/obs-usb.html
+- FAQ & Troubleshooting: https://dongleishi656895.github.io/vcamultra/guides/faq.html
+- Official Telegram Channel: https://t.me/TD168168Z1
+- Official Support & Device Unbind Email: dongleishi656895@outlook.com
+- 60-Min Free Trial & Direct Checkout (EN): https://pay.huisuyun.online/buy?project=920a296i&lang=en
+- 60-Min Free Trial & Direct Checkout (ZH): https://pay.huisuyun.online/buy?project=920a296i&lang=zh
+
+## Key Capabilities
+- **Dual-Architecture iOS Packages (v0.1.231)**: Supports both standard Rootless (`/var/jb`, `iphoneos-arm64`) and Dopamine-roothide (`iphoneos-arm64e`) with `ellekit` and `ldid`.
+- **1080p60 USB Direct Streaming**: Paired with Windows `VCamUltra-OBS-Portable-v2.0.zip` over `usbmuxd` USB with 90-degree orientation control, real wall-clock PTS, and Apple USB driver auto-repair.
+- **Floating HUD & Volume-Key Control**: Switch local video/image feeds or live OBS streams in real time with multi-slot studio controls.
+- **Hardware ECID Binding & Physical Camera Protection**: Binds 1 iOS device + 1 Windows OBS studio per account; automatically clears virtual frames and restores the physical camera upon logout, lease expiration, or >45s network timeout.
+- **60-Minute Free Trial**: Built-in trial eligibility check upon account registration inside `VCAMUltra.app`.
+
+## Official Packages & SHA-256 Checksums
+- `com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb` (Rootless `iphoneos-arm64`): `fb9e17d6c256e358d0afbf1333f43f90565dae562cf53682e4d4a6a743235b89`
+- `com.vcamultra.ios_0.1.231_iphoneos-arm64e-roothide-release.deb` (RootHide `iphoneos-arm64e`): `d5b2497f741043aabcde2900df8558eb7ab20d0a76ef6c12cb858af5e3fc248b`
+- `VCamUltra-OBS-Portable-v2.0.zip` (Windows OBS Portable Studio v2.0, distributed via Telegram @TD168168Z1 & OneDrive mirrors): `c02247c5456f61373863835a420d684de31e93c686e0e1f1ead0553c294d7976`
+
+## Compatibility Summary
+- Supported: Genuine Rootless (`/var/jb`) or RootHide (`Dopamine-roothide`) jailbreak on `15.0 <= iOS / iPadOS < 26.1` with `ellekit` and `ldid`.
+- Unsupported: Stock unjailbroken iOS, TrollStore-only / sideloaded IPA, Rootful jailbreaks (unc0ver/Taurine/checkra1n rootful), `iOS <= 14.x`, `iOS 18.7.2+`, `iOS 26.1+`, `iPhone 15 / 16` series.
