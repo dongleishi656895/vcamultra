@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VCamUltra iOS — FAQ &amp; Troubleshooting / 常见问题排查</title>
+<meta name="description" content="Frequently asked questions and troubleshooting for VCamUltra iOS v0.1.231: 60-minute free trial, ECID hardware binding, physical camera auto-restore, uicache, and launchctl.">
+<link rel="canonical" href="https://dongleishi656895.github.io/vcamultra/guides/faq.html">
+<link rel="icon" type="image/png" href="../assets/images/app-icon.png">
+<style>
+  :root { --bg:#0b0f17; --card:#131a26; --card-2:#192232; --border:#253248; --text:#e6edf7; --muted:#93a4bd; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .container { max-width:1000px; margin:0 auto; padding:24px 18px 64px; }
+  .nav { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:14px 20px; background:var(--card); border:1px solid var(--border); border-radius:14px; margin-bottom:20px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+  h1 { margin:0 0 10px; font-size:1.55rem; }
+  h2 { margin:0 0 8px; font-size:1.08rem; color:#f8fafc; }
+  p { color:var(--muted); margin:0 0 12px; }
+  code { background:#0f172a; border:1px solid #243045; padding:2px 6px; border-radius:6px; font-family:ui-monospace,Consolas,monospace; font-size:0.84em; color:#7dd3fc; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <div><a href="../"><strong>&larr; VCamUltra Home (EN)</strong></a> &nbsp;|&nbsp; <a href="../zh/"><strong>中文主页</strong></a></div>
+    <div><a href="install.html">Install Guide</a> &nbsp;|&nbsp; <a href="obs-usb.html">OBS USB v2.0</a></div>
+  </nav>
+
+  <div class="card">
+    <h1>FAQ &amp; Troubleshooting / 常见问题与排错</h1>
+  </div>
+
+  <div class="card">
+    <h2>1. How does the 60-minute free trial work? / 如何领取 60 分钟免费试用？</h2>
+    <p>Install VCamUltra, open <code>VCAMUltra</code> on your home screen, and register with your email and 6-digit verification code. Upon sign-in, the app checks trial eligibility automatically and presents the <strong>60-Minute Free Trial</strong> or <strong>Direct Purchase</strong> prompt.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. How does ECID binding &amp; device unbind work? / 硬件绑定与换机解绑？</h2>
+    <p>Each account binds to silicon ECID (survives DFU restore) and allows <strong>1 iOS device + 1 Windows OBS</strong> simultaneously. To transfer to another device, contact <a href="https://t.me/TD168168Z1" target="_blank" rel="noopener">Telegram @TD168168Z1</a> or email <code>dongleishi656895@outlook.com</code>.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. What happens when the trial expires or network drops? / 到期或断网会怎样？</h2>
+    <p>When signed out, expired, unbound, or offline for &gt;45 seconds, VCamUltra automatically clears virtual frames and <strong>100% restores the stock physical camera</strong> while locking the floating HUD.</p>
+  </div>
+
+  <div class="card">
+    <h2>4. Common Fixes / 常见异常排查</h2>
+    <p><strong>Missing home screen icon / 桌面无图标:</strong> Run <code>uicache -p /var/jb/Applications/VCAMUltra.app</code> and Respring.</p>
+    <p><strong>Stuck connecting to local daemon / 卡在连接本地安全守护服务:</strong> Run <code>sudo launchctl kickstart -k system/com.vcamultra.media</code> and verify <code>ellekit</code> + <code>ldid</code> are installed.</p>
+    <p><strong>Target app shows real camera / 目标 App 未出虚拟画面:</strong> Enable that app inside the VCAMUltra injection scope list, then force-quit and reopen the target app.</p>
+  </div>
+</div>
+</body>
+</html>

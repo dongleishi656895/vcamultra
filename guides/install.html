@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VCamUltra iOS (v0.1.231) Install &amp; Compatibility Guide / 安装与机型兼容指南</title>
+<meta name="description" content="Complete iOS & iPadOS SoC compatibility matrix (A9-A16/M1/M2), Sileo/Filza/SSH installation steps, Rootless vs RootHide switching, and clean uninstall for VCamUltra iOS v0.1.231.">
+<link rel="canonical" href="https://dongleishi656895.github.io/vcamultra/guides/install.html">
+<link rel="icon" type="image/png" href="../assets/images/app-icon.png">
+<style>
+  :root { --bg:#0b0f17; --card:#131a26; --card-2:#192232; --border:#253248; --text:#e6edf7; --muted:#93a4bd; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .container { max-width:1040px; margin:0 auto; padding:24px 18px 64px; }
+  .nav { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:14px 20px; background:var(--card); border:1px solid var(--border); border-radius:14px; margin-bottom:20px; }
+  .nav-links { display:flex; flex-wrap:wrap; gap:14px; font-size:0.92rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+  h1 { margin:0 0 10px; font-size:1.6rem; }
+  h2 { margin:0 0 12px; font-size:1.15rem; border-left:4px solid var(--accent); padding-left:10px; }
+  table { width:100%; border-collapse:collapse; font-size:0.9rem; margin-top:8px; }
+  th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--card-2); color:#cbd5e1; }
+  code, pre { background:#0f172a; border:1px solid #243045; border-radius:6px; font-family:ui-monospace,Consolas,monospace; font-size:0.84em; color:#7dd3fc; }
+  code { padding:2px 6px; } pre { padding:14px; overflow-x:auto; }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <div><a href="../"><strong>&larr; VCamUltra Home (EN)</strong></a> &nbsp;|&nbsp; <a href="../zh/"><strong>中文主页</strong></a></div>
+    <div class="nav-links">
+      <a href="obs-usb.html">OBS USB v2.0</a>
+      <a href="faq.html">FAQ</a>
+      <a href="https://t.me/TD168168Z1" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </nav>
+
+  <div class="card">
+    <h1>VCamUltra iOS v0.1.231 — Install &amp; Compatibility Matrix / 安装与机型兼容总表</h1>
+    <p><strong>Hard Requirements / 硬性前置条件:</strong> <code>15.0 &le; iOS / iPadOS &lt; 26.1</code>, genuine <strong>Rootless (<code>/var/jb</code>)</strong> or <strong>RootHide (<code>Dopamine-roothide</code>)</strong> jailbreak with <code>ellekit</code> and <code>ldid</code>, allowing LaunchDaemons (<code>com.vcamultra.media</code>).</p>
+    <p><strong>Strictly Unsupported / 明确不支持:</strong> Stock unjailbroken iOS, TrollStore-only / sideloaded IPA, Rootful jailbreaks (unc0ver / Taurine / checkra1n rootful), <code>iOS &le; 14.x</code>, <code>iOS 18.7.2+</code>, <code>iOS 26.1+</code>, <code>iOS 27.x</code>.</p>
+  </div>
+
+  <div class="card">
+    <h2>1. Recommended Devices &amp; Full SoC Matrix / 主力机型与全芯片兼容表</h2>
+    <ul>
+      <li><strong>iPhone 11 / 11 Pro / 11 Pro Max (A13):</strong> Accepted <code>iOS 18.0 ~ 18.7.1</code>, <code>26.0 / 26.0.1</code>, <code>17.0 ~ 17.7.2</code>, <code>15.0 ~ 16.6.1</code>. Do NOT use <code>18.7.2+</code> or <code>26.1+</code>.</li>
+      <li><strong>iPhone XR (A12 · Primary Verified Device):</strong> Accepted <code>17.0 ~ 17.7.2</code> (<code>17.0</code> optimal) and <code>18.0 ~ 18.7.1</code> (verified on <code>iPhone XR iOS 18.6+ RootHide</code>). Do NOT use <code>18.7.2+</code>.</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>SoC / 芯片</th><th>Models / 代表机型</th><th>Supported / 可用范围</th><th>Unsupported / 不可用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>A12 / A12X / A12Z</strong></td><td>iPhone XR, XS, XS Max; iPad Air 3, mini 5, Pro 2018-2020</td><td><code>17.0 ~ 17.7.2</code>, <code>18.0 ~ 18.7.1</code></td><td>Stock iOS, <code>18.7.2+</code>, <code>26.1+</code>, Rootful, TrollStore-only</td></tr>
+        <tr><td><strong>A13</strong></td><td>iPhone 11 / Pro / Max / SE 2; iPad 9</td><td><code>18.0 ~ 18.7.1</code>, <code>26.0 / 26.0.1</code>, <code>17.0 ~ 17.7.2</code>, <code>15.0 ~ 16.6.1</code></td><td>Stock iOS, <code>18.7.2+</code>, <code>26.1+</code>, <code>27.x</code></td></tr>
+        <tr><td><strong>A14 / M1</strong></td><td>iPhone 12 series; iPad Air 4/5, Pro M1</td><td>iPhone <code>15.0 ~ 16.5.1</code>; M1 iPad <code>15.0 ~ 16.6.1</code></td><td><code>16.6+</code> (iPhone) / <code>16.7+</code> (M1 iPad)</td></tr>
+        <tr><td><strong>A15 / M2</strong></td><td>iPhone 13 series, SE 3, 14 / 14 Plus; iPad mini 6, Pro M2</td><td><code>15.0 ~ 16.5</code> (14/Plus: <code>16.0 ~ 16.5</code>)</td><td><code>16.5.1+</code>, TrollStore-only</td></tr>
+        <tr><td><strong>A16</strong></td><td>iPhone 14 Pro / Max; iPhone 15 / 15 Plus</td><td>Only <strong>14 Pro / Max</strong> on <code>16.0 ~ 16.5</code></td><td><strong>All iPhone 15 / 15 Plus unsupported</strong></td></tr>
+        <tr><td><strong>A17 Pro / A18 / M3 / M4</strong></td><td>iPhone 15 Pro/Max, iPhone 16 series, M3/M4 iPad</td><td>—</td><td><strong>All unsupported</strong></td></tr>
+        <tr><td><strong>A11</strong></td><td>iPhone 8 / 8 Plus / X</td><td><code>15.0 ~ 16.6.1</code> Rootless (disable passcode on iOS 16)</td><td><code>&le;14.x</code>, Rootful, TrollStore-only</td></tr>
+        <tr><td><strong>A9 / A10 / A10X</strong></td><td>iPhone 6s / SE 1 / 7; iPad 5/6/7</td><td>iPhone <code>15.0 ~ 15.8.x</code>; iPad <code>15.0 ~ 18.x</code> (Rootless)</td><td><code>&le;14.x</code>, Rootful</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Installation Methods / 安装方法</h2>
+    <p><strong>Method 1 (Recommended — Sileo / Zebra Repo):</strong> Add <code>https://dongleishi656895.github.io/vcamultra/</code> in Sileo or Zebra and install <strong>VCAMUltra</strong> (automatically picks <code>arm64</code> or <code>arm64e</code> and installs <code>ellekit</code> + <code>ldid</code>).</p>
+    <p><strong>Method 2 (Direct .deb via Sileo / Filza):</strong> Open <code>com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb</code> (Rootless) or <code>com.vcamultra.ios_0.1.231_iphoneos-arm64e-roothide-release.deb</code> (RootHide) and tap Install, then Respring.</p>
+    <p><strong>Method 3 (USB / SSH):</strong></p>
+    <pre>iproxy 22681 22
+scp -P 22681 com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb mobile@127.0.0.1:/var/mobile/
+ssh -p 22681 mobile@127.0.0.1
+sudo dpkg -i /var/mobile/com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb</pre>
+  </div>
+
+  <div class="card">
+    <h2>3. Clean Uninstall / 彻底卸载命令</h2>
+    <pre>/var/jb/usr/libexec/VCAMUltraMedia --purge-auth-state
+sudo dpkg --purge com.vcamultra.ios
+sudo rm -rf "/var/mobile/Library/Application Support/VCAMUltra" \
+            /var/jb/var/mobile/Library/Caches/VCAMUltraCamera \
+            /var/tmp/vcamultra-shared /var/tmp/vcamultra-camera-movie \
+            /var/mobile/Library/Preferences/com.vcamultra.control.plist \
+            /var/mobile/Library/Logs/VCAMUltraMedia.log
+uicache -u com.vcamultra.control</pre>
+  </div>
+</div>
+</body>
+</html>

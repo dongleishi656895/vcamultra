@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VCamUltra OBS Portable v2.0 — 1080p60 USB usbmuxd Guide / 电脑 OBS USB 直连指南</title>
+<meta name="description" content="How to connect Windows VCamUltra-OBS-Portable-v2.0.zip to iOS over USB usbmuxd for 1080p60 virtual camera streaming, Apple USB driver auto-repair, and same-account pairing.">
+<link rel="canonical" href="https://dongleishi656895.github.io/vcamultra/guides/obs-usb.html">
+<link rel="icon" type="image/png" href="../assets/images/app-icon.png">
+<style>
+  :root { --bg:#0b0f17; --card:#131a26; --card-2:#192232; --border:#253248; --text:#e6edf7; --muted:#93a4bd; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .container { max-width:1000px; margin:0 auto; padding:24px 18px 64px; }
+  .nav { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:14px 20px; background:var(--card); border:1px solid var(--border); border-radius:14px; margin-bottom:20px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+  h1 { margin:0 0 10px; font-size:1.55rem; }
+  h2 { margin:0 0 12px; font-size:1.15rem; border-left:4px solid var(--accent); padding-left:10px; }
+  code { background:#0f172a; border:1px solid #243045; padding:2px 6px; border-radius:6px; font-family:ui-monospace,Consolas,monospace; font-size:0.84em; color:#7dd3fc; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <div><a href="../"><strong>&larr; VCamUltra Home (EN)</strong></a> &nbsp;|&nbsp; <a href="../zh/"><strong>中文主页</strong></a></div>
+    <div><a href="install.html">Install Guide</a> &nbsp;|&nbsp; <a href="faq.html">FAQ</a></div>
+  </nav>
+
+  <div class="card">
+    <h1>Windows OBS Portable v2.0 — 1080p60 USB <code>usbmuxd</code> Streaming</h1>
+    <p><strong>Package:</strong> <code>VCamUltra-OBS-Portable-v2.0.zip</code> (270,240,414 bytes / 257.7 MB)<br>
+    <strong>SHA-256:</strong> <code>c02247c5456f61373863835a420d684de31e93c686e0e1f1ead0553c294d7976</code><br>
+    <strong>Where to Download:</strong> Distributed in the official OneDrive bundle mirrors posted on <a href="https://t.me/TD168168Z1" target="_blank" rel="noopener">Telegram @TD168168Z1</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Quick Start Steps / 快速连接步骤</h2>
+    <ol>
+      <li><strong>Extract to an ASCII-only Path / 解压到纯英文路径:</strong> Unzip <code>VCamUltra-OBS-Portable-v2.0.zip</code> to e.g. <code>D:\VCamUltra-OBS</code> (avoid spaces or non-ASCII folders).</li>
+      <li><strong>Launch / 启动:</strong> Double-click <code>一键启动OBS.exe</code> inside the extracted directory.</li>
+      <li><strong>USB Connection &amp; Apple Driver Auto-Repair / USB 连接与驱动自愈:</strong> Connect your iPhone/iPad via USB cable and tap <em>Trust This Computer</em>. The portable launcher automatically checks and repairs WHQL AppleUsb drivers if needed.</li>
+      <li><strong>Select Mode &amp; Sign In / 选择模式并登录同账号:</strong> Choose <strong>Apple iOS (USB)</strong> mode and sign in with the <strong>same email account</strong> logged into <code>VCAMUltra</code> on your iOS device. Both devices pair automatically over <code>usbmuxd</code>.</li>
+      <li><strong>90&deg; Orientation &amp; Wall-Clock PTS:</strong> Built-in 90&deg; transpose and real wall-clock PTS keep portrait/landscape feeds synced at up to 1080p60.</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>
