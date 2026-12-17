@@ -1,0 +1,98 @@
+{
+  "minVersion": "0.1",
+  "headerImage": "https://dongleishi656895.github.io/vcamultra/assets/images/cover_demo_en.png",
+  "tintColor": "#38bdf8",
+  "class": "DepictionTabView",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "useMargins": true,
+          "title": "VCamUltra iOS v0.1.231"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Offline virtual camera engine for **Rootless** (`/var/jb`) and **RootHide** (`Dopamine-roothide`) on `15.0 <= iOS / iPadOS < 26.1`.\n\n- **1080p60 USB `usbmuxd` Streaming**: Connect Windows OBS Portable v2.0 over USB for real-time live feeds.\n- **Floating HUD & Multi-Slot Control**: Switch local media or OBS streams quickly via HUD or volume keys.\n- **Physical Camera Protection**: Automatically clears virtual frames and restores the real physical camera on logout, expiry, or >45s network timeout.\n- **60-Minute Free Trial**: Open `VCAMUltra` after install and register to verify trial eligibility."
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 10,
+          "itemSize": "{320, 180}",
+          "screenshots": [
+            {
+              "accessibilityText": "Floating HUD v0.1.231",
+              "url": "https://dongleishi656895.github.io/vcamultra/assets/images/highlight_01_floating_hud_v01231.png"
+            },
+            {
+              "accessibilityText": "Live Motion Preview",
+              "url": "https://dongleishi656895.github.io/vcamultra/assets/images/highlight_02_live_motion_preview.png"
+            },
+            {
+              "accessibilityText": "RootHide Jailbreak Support",
+              "url": "https://dongleishi656895.github.io/vcamultra/assets/images/highlight_03_roothide_jailbreak.png"
+            },
+            {
+              "accessibilityText": "Sileo Installation v0.1.231",
+              "url": "https://dongleishi656895.github.io/vcamultra/assets/images/highlight_04_sileo_install_v01231.png"
+            },
+            {
+              "accessibilityText": "OBS USB Streaming",
+              "url": "https://dongleishi656895.github.io/vcamultra/assets/images/highlight_05_obs_usb_streaming.png"
+            }
+          ]
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "0.1.231"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Compatibility",
+          "text": "iOS / iPadOS 15.0 - 26.0.1 (Rootless / RootHide)"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Dependencies",
+          "text": "ellekit, ldid"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Official Website & Compatibility Guide",
+          "action": "https://dongleishi656895.github.io/vcamultra/"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Telegram Channel (@TD168168Z1)",
+          "action": "https://t.me/TD168168Z1"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Self-Service Storefront (60-Min Trial / License)",
+          "action": "https://pay.huisuyun.online/buy?project=920a296i&lang=en"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "useMargins": true,
+          "title": "v0.1.231"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Added dual-channel OTA updates (`stable` Rootless & `roothide`).\n- Improved dual-line automatic failover for account auth.\n- Enhanced ECID hardware binding and 45-second automatic physical camera restoration.\n- Paired with Windows OBS Portable v2.0 (`usbmuxd` 1080p60 USB streaming & Apple USB driver auto-repair)."
+        }
+      ]
+    }
+  ]
+}
