@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VCamUltra iOS v0.1.231 与 OBS 便携版 v2.0 全功能解析：越狱设备专业直播控播方案 | VCamUltra 博客</title>
+  <meta name="description" content="深入解析 VCamUltra iOS v0.1.231（兼容 Dopamine 无根与 RootHide arm64e）与 Windows OBS 便携版 v2.0：1080p60 虚拟相机注入、usbmuxd USB 零延迟推流、4 槽位直播控播与移动多媒体 QA 开发测试实践。">
+  <link rel="canonical" href="https://dongleishi656895.github.io/vcamultra/zh/blog/vcamultra-ios-obs-v2-overview/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="VCamUltra iOS v0.1.231 与 OBS 便携版 v2.0 全功能解析：越狱设备专业直播控播方案">
+  <meta property="og:description" content="真 1080p60 虚拟相机、OBS USB usbmuxd 零延迟桥接、4 槽位秒级切换与双架构 SHA-256 校验指南。">
+  <meta property="og:url" content="https://dongleishi656895.github.io/vcamultra/zh/blog/vcamultra-ios-obs-v2-overview/">
+  <meta property="og:image" content="https://dongleishi656895.github.io/vcamultra/assets/images/cover_roothide_zh.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "VCamUltra iOS v0.1.231 与 OBS 便携版 v2.0 全功能解析：越狱设备专业直播控播方案",
+    "inLanguage": "zh-CN",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "author": { "@type": "Organization", "name": "VCamUltra Official" },
+    "mainEntityOfPage": "https://dongleishi656895.github.io/vcamultra/zh/blog/vcamultra-ios-obs-v2-overview/"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../zh/index.html">VCamUltra iOS</a>
+      <nav>
+        <a href="../../../index.html">Home (EN)</a>
+        <a href="../../../zh/index.html">中文首页</a>
+        <a href="../../../guides/install.html">Install Guide</a>
+        <a href="../../../guides/obs-usb.html">OBS USB Guide</a>
+        <a href="../../../blog/index.html">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <p class="meta">2026-12-18 · Day 2 · 中文 / English Technical Overview · 关键词：VCamUltra 虚拟相机</p>
+      <h1>VCamUltra iOS v0.1.231 与 OBS 便携版 v2.0 全功能解析：越狱设备专业直播控播方案</h1>
+      <p>在移动音视频应用开发测试、多机位直播控播以及电商/教学素材演示场景中，传统“外拍实景”或“无线投屏”往往存在延迟抖动、画质压缩与画面不可复现的问题。<strong>VCamUltra iOS v0.1.231</strong> 结合桌面端 <strong>OBS Portable Studio v2.0</strong>，在已越狱 iOS 设备上构建了一套真 <strong>1080p60</strong> 硬件级虚拟相机与 <strong>USB usbmuxd</strong> 零延迟推流闭环。</p>
+
+      <h2>一、核心架构：为什么选择原生相机流注入 + USB usbmuxd</h2>
+      <ul>
+        <li><strong>原生帧管线注入（1080p60）</strong>：直接对接 iOS 相机采样回调，支持 NV12 / BGRA 硬件零拷贝输出，在 iPhone XR / iPhone 11 等高性价比测试机上亦可长时间稳定 60fps 运行，避免软件缩放带来的发热与掉帧。</li>
+        <li><strong>4 槽位实时控播（Multi-Slot Live Control）</strong>：通过独立 SpringBoard 悬浮 HUD（<code>VCAMUltraHUD.dylib</code>），预先挂载最多 4 路本地素材或实时 OBS 流，直播或 QA 回归测试中支持一键无缝切换、镜像翻转与物理摄像头一键恢复。</li>
+        <li><strong>USB usbmuxd 有线直连</strong>：OBS 便携版 v2.0 内置 <code>obs-tcp-plugin</code> 双模插件，通过 Apple 原生 <code>usbmuxd</code> 通道将 PC 端 OBS 场景直接推送至 iPhone，绕过 Wi-Fi 信道拥堵与路由 NAT 抖动，端到端延迟稳定可控。</li>
+      </ul>
+
+      <h2>二、双架构兼容矩阵与官方 SHA-256 校验</h2>
+      <p>安装前请根据设备越狱架构选择对应的正式发布包（切勿混用测试包），并在终端核对 SHA-256 摘要：</p>
+      <table>
+        <thead>
+          <tr><th>越狱环境</th><th>适用系统与芯片</th><th>正式包文件名</th><th>官方 SHA-256</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dopamine Rootless (<code>/var/jb</code>)</td>
+            <td>iOS 15.0 ~ 26.x (<code>iphoneos-arm64</code>)</td>
+            <td><code>com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb</code></td>
+            <td><code>fb9e17d6c256e358d0afbf1333f43f90565dae562cf53682e4d4a6a743235b89</code></td>
+          </tr>
+          <tr>
+            <td>Dopamine-RootHide</td>
+            <td>iOS 15.0 ~ 18.7.1 (<code>iphoneos-arm64e</code>)</td>
+            <td><code>com.vcamultra.ios_0.1.231_iphoneos-arm64e-roothide-release.deb</code></td>
+            <td><code>d5b2497f741043aabcde2900df8558eb7ab20d0a76ef6c12cb858af5e3fc248b</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <pre><code># 在越狱终端或 SSH 中校验安装包完整性（Rootless 示例）
+shasum -a 256 com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb
+# 验证无误后通过 Sileo 源安装，或执行 dpkg 离线安装并重启 SpringBoard
+dpkg -i com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb
+sbreload</code></pre>
+
+      <h2>三、OBS 便携版 v2.0 推荐推流参数（Windows）</h2>
+      <p>解压官方 <code>VCamUltra-OBS-Portable-v2.0.zip</code>（绿色免安装，内置 Apple USB 驱动自检脚本）后，建议在 OBS 中使用以下基准配置以兼顾清晰度与低延迟：</p>
+      <ul>
+        <li><strong>画布与输出分辨率</strong>：竖屏直播/移动端测试设为 <code>1080x1920</code>，横屏设为 <code>1920x1080</code>，帧率锁定 <code>60 FPS</code>。</li>
+        <li><strong>硬件编码器</strong>：优先选择 <code>NVENC H.264</code> 或 <code>QuickSync H.264</code>，速率控制 <code>CBR</code>，码率 <code>6000~8000 Kbps</code>，关键帧间隔 <code>1 秒</code>，零 B 帧（<code>bframes=0</code>）。</li>
+        <li><strong>连接校验</strong>：使用原装或 MFi 数据线直连主板后置 USB 3.0 口；若 OBS 插件未识别设备，先确认 Windows 服务中的 <code>Apple Mobile Device Service</code> 处于正在运行状态，并在手机端点击“信任此电脑”。</li>
+      </ul>
+
+      <h2>English Technical Summary</h2>
+      <p><strong>VCamUltra iOS v0.1.231</strong> pairs with <strong>OBS Portable Studio v2.0</strong> on Windows to provide a deterministic <strong>1080p60</strong> virtual camera pipeline on jailbroken iOS devices (both <strong>Dopamine Rootless</strong> and <strong>Dopamine-RootHide arm64e</strong>). By routing video over USB via <code>usbmuxd</code> instead of Wi-Fi, mobile QA engineers and live broadcast operators achieve zero-jitter frame delivery, 4-slot live video switching via the SpringBoard floating HUD, and instant fallback to the physical sensor.</p>
+
+      <section class="card">
+        <h2>官方入口与 60 分钟免费试用 / Official Entry Points</h2>
+        <ul>
+          <li><strong>GitHub 官方落地页（含双 OneDrive 资料包）</strong>：<a href="https://dongleishi656895.github.io/vcamultra/">English Site</a> · <a href="https://dongleishi656895.github.io/vcamultra/zh/">中文官网</a></li>
+          <li><strong>OneDrive 资料包直达</strong>：<a href="https://1drv.ms/f/c/15FA23FDD4BFA19F/IgBB3TOZDXM5QYIIH-xUQNj5AYfFMdYkNYlHqSgi-72ZP44?e=mvFEZ1" target="_blank" rel="noopener">主用镜像（Primary）</a> · <a href="https://1drv.ms/f/c/dc30489ec882d23e/IgAsL6U5-HJVTYCk8uEaC4-lAeDq2ibIwDoVVxjUSFnVCKs?e=pAOgdV" target="_blank" rel="noopener">备用镜像（Backup）</a></li>
+          <li><strong>Sileo / Zebra 一键软件源</strong>：<code>https://dongleishi656895.github.io/vcamultra/</code></li>
+          <li><strong>60 分钟免费试用 &amp; 自助开通</strong>：<a href="https://pay.huisuyun.online/buy?project=920a296i&lang=zh" target="_blank" rel="noopener">中文通道（支持 CNY / USDT）</a> · <a href="https://pay.huisuyun.online/buy?project=920a296i&lang=en" target="_blank" rel="noopener">Global Checkout (EN)</a></li>
+          <li><strong>Telegram 官方频道</strong>：<a href="https://t.me/TD168168Z1" target="_blank" rel="noopener">@TD168168Z1</a>（售后支持：<code>dongleishi656895@outlook.com</code>）</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 VCamUltra Official · <a href="../../../blog/index.html">返回博客目录 / Back to Blog</a></p>
+  </footer>
+</body>
+</html>
