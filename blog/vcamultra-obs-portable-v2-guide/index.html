@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inside VCamUltra OBS Portable Studio v2.0: Plug-and-Play usbmuxd Streaming for Windows | VCamUltra Blog</title>
+  <meta name="description" content="Technical deep dive into VCamUltra OBS Portable Studio v2.0 for Windows: zero-install portable mode, usbmuxd USB streaming to jailbroken iOS (v0.1.231), WHQL Apple USB driver checks, SHA-256 verification, and 1080p60 low-latency encoder tuning.">
+  <link rel="canonical" href="https://dongleishi656895.github.io/vcamultra/blog/vcamultra-obs-portable-v2-guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Inside VCamUltra OBS Portable Studio v2.0: Plug-and-Play usbmuxd Streaming for Windows">
+  <meta property="og:description" content="Plug-and-play Windows OBS Portable v2.0 with usbmuxd USB bridge, 90-degree transpose, wall-clock PTS sync, and 1080p60 zero-jitter iOS camera streaming.">
+  <meta property="og:url" content="https://dongleishi656895.github.io/vcamultra/blog/vcamultra-obs-portable-v2-guide/">
+  <meta property="og:image" content="https://dongleishi656895.github.io/vcamultra/assets/images/highlight_05_obs_usb_streaming.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Inside VCamUltra OBS Portable Studio v2.0: Plug-and-Play usbmuxd Streaming for Windows",
+    "inLanguage": "en",
+    "datePublished": "2026-12-19",
+    "dateModified": "2026-12-19",
+    "author": { "@type": "Organization", "name": "VCamUltra Official" },
+    "mainEntityOfPage": "https://dongleishi656895.github.io/vcamultra/blog/vcamultra-obs-portable-v2-guide/"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../index.html">VCamUltra iOS</a>
+      <nav>
+        <a href="../../index.html">Home (EN)</a>
+        <a href="../../zh/index.html">中文首页</a>
+        <a href="../../guides/install.html">Install Guide</a>
+        <a href="../../guides/obs-usb.html">OBS USB Guide</a>
+        <a href="../index.html">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <p class="meta">2026-12-19 · Day 3 · EN / ZH Bilingual · Keyword: VCamUltra OBS Portable Studio</p>
+      <h1>Inside VCamUltra OBS Portable Studio v2.0: Plug-and-Play usbmuxd Streaming for Windows</h1>
+      <p>Setting up a deterministic live video bridge from a Windows workstation to an iOS device usually requires juggling mismatched OBS Studio builds, manual DLL placement, Wi-Fi latency spikes, and broken Apple USB drivers. <strong>VCamUltra OBS Portable Studio v2.0</strong> solves this by shipping a self-contained, zero-install Windows bundle preconfigured for <strong>usbmuxd USB direct streaming</strong> into <strong>VCamUltra iOS v0.1.231</strong>.</p>
+
+      <h2>1. What Is Inside the Portable v2.0 Bundle</h2>
+      <ul>
+        <li><strong>Isolated Portable Mode</strong>: Runs cleanly from any ASCII folder path (e.g., <code>C:\VCamUltra-OBS-v2\</code>) without modifying your existing system OBS Studio installation, profiles, or scene collections.</li>
+        <li><strong>Pre-Bundled <code>obs-tcp-plugin.dll</code> (v2.0)</strong>: Native dual-mode transport supporting iOS <code>usbmuxd</code> over USB and Android ADB, with built-in 90&deg; frame transpose and real wall-clock PTS synchronization to eliminate A/V drift during multi-hour streams or mobile QA runs.</li>
+        <li><strong>WHQL Apple USB Driver Auto-Repair</strong>: Includes an automated check for <code>Apple Mobile Device Service</code> and USB composite drivers so Windows recognizes connected iPhones reliably after OS updates.</li>
+      </ul>
+
+      <h2>2. Download Verification (SHA-256 &amp; Windows PowerShell Checks)</h2>
+      <p>Before extracting <code>VCamUltra-OBS-Portable-v2.0.zip</code> (<code>270,240,414 bytes</code>), verify the package integrity and confirm Apple's USB daemon is active on Windows:</p>
+      <pre><code># 1. Verify official SHA-256 checksum in PowerShell
+Get-FileHash .\VCamUltra-OBS-Portable-v2.0.zip -Algorithm SHA256
+# Expected: c02247c5456f61373863835a420d684de31e93c686e0e1f1ead0553c294d7976
+
+# 2. Confirm Apple Mobile Device Service is running (required for usbmuxd)
+Get-Service "Apple Mobile Device Service" | Format-Table Name, Status, StartType
+
+# 3. Extract to a clean ASCII path (avoid spaces or CJK characters in parent folders)
+Expand-Archive .\VCamUltra-OBS-Portable-v2.0.zip -DestinationPath C:\VCamUltra-OBS-v2</code></pre>
+
+      <h2>3. Why USB usbmuxd Outperforms Wi-Fi / RTMP Bridges</h2>
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Wi-Fi / Local RTMP</th><th>VCamUltra USB (usbmuxd)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Transport Layer</td><td>Shared 2.4/5 GHz wireless LAN</td><td>Direct USB 2.0/3.0 multiplexed TCP</td></tr>
+          <tr><td>End-to-End Jitter</td><td>Variable (router &amp; RF contention)</td><td>Deterministic, near-zero jitter</td></tr>
+          <tr><td>Sustained 1080p60</td><td>Prone to macroblocking / drops</td><td>Stable 60 FPS with wall-clock PTS</td></tr>
+          <tr><td>Device Power</td><td>Drains battery during long sessions</td><td>Simultaneous charging over cable</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4. Recommended OBS Encoder &amp; Scene Parameters</h2>
+      <ul>
+        <li><strong>Canvas &amp; Output Resolution</strong>: <code>1080x1920</code> (portrait mobile apps &amp; vertical live streams) or <code>1920x1080</code> (landscape), locked at <strong>60 FPS</strong>.</li>
+        <li><strong>Encoder</strong>: <code>NVIDIA NVENC H.264</code> or <code>Intel QuickSync H.264</code>, Rate Control <code>CBR</code>, Bitrate <code>6000&ndash;8000 Kbps</code>, Keyframe Interval <code>1s</code>, Max B-Frames <code>0</code>, Tuning <code>Ultra Low Latency</code>.</li>
+        <li><strong>Physical Connection Tip</strong>: Plug an MFi-certified cable directly into a rear motherboard USB port (avoid unpowered hubs), unlock the iPhone, tap <em>Trust This Computer</em>, and launch the portable OBS executable.</li>
+      </ul>
+
+      <h2>中文核心要点（Chinese Technical Summary）</h2>
+      <p><strong>VCamUltra OBS 便携版 v2.0</strong>（<code>VCamUltra-OBS-Portable-v2.0.zip</code>，大小 <code>270,240,414 bytes</code>）面向 Windows 直播控播与移动多媒体测试场景，采用绿色免安装便携架构，内置支持 iOS <code>usbmuxd</code> 有线直连的 <code>obs-tcp-plugin.dll</code> 与 Apple USB 驱动自检工具。相比 Wi-Fi 推流，USB 直连可避开无线丢包与路由抖动，配合 <code>NVENC/QSV H.264</code>、<code>CBR 6000~8000 Kbps</code> 与 <code>bframes=0</code> 设置，可在 iPhone XR / 11 及以上越狱设备（Dopamine Rootless / RootHide）稳定输出真 1080p60 画面并同步供电。</p>
+
+      <section class="card">
+        <h2>Official Entry Points &amp; 60-Minute Free Trial / 官方入口</h2>
+        <ul>
+          <li><strong>Official Landing Pages</strong>: <a href="https://dongleishi656895.github.io/vcamultra/">English Site</a> · <a href="https://dongleishi656895.github.io/vcamultra/zh/">中文官网</a></li>
+          <li><strong>OneDrive Full Package Mirrors</strong>: <a href="https://1drv.ms/f/c/15FA23FDD4BFA19F/IgBB3TOZDXM5QYIIH-xUQNj5AYfFMdYkNYlHqSgi-72ZP44?e=mvFEZ1" target="_blank" rel="noopener">Primary Mirror</a> · <a href="https://1drv.ms/f/c/dc30489ec882d23e/IgAsL6U5-HJVTYCk8uEaC4-lAeDq2ibIwDoVVxjUSFnVCKs?e=pAOgdV" target="_blank" rel="noopener">Backup Mirror</a></li>
+          <li><strong>Sileo / Zebra APT Repo</strong>: <code>https://dongleishi656895.github.io/vcamultra/</code></li>
+          <li><strong>60-Minute Free Trial &amp; Instant Activation</strong>: <a href="https://pay.huisuyun.online/buy?project=920a296i&lang=en" target="_blank" rel="noopener">Global Checkout (EN)</a> · <a href="https://pay.huisuyun.online/buy?project=920a296i&lang=zh" target="_blank" rel="noopener">中文通道（支持 CNY / USDT）</a></li>
+          <li><strong>Telegram Official Channel</strong>: <a href="https://t.me/TD168168Z1" target="_blank" rel="noopener">@TD168168Z1</a> (Support: <code>dongleishi656895@outlook.com</code>)</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 VCamUltra Official · <a href="../index.html">Back to Blog / 返回博客目录</a></p>
+  </footer>
+</body>
+</html>
