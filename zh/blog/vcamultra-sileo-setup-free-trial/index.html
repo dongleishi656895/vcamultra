@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VCamUltra 一键添加 Sileo/Zebra 源与 60 分钟免费试用完整指南 | VCamUltra 博客</title>
+  <meta name="description" content="VCamUltra iOS v0.1.231 安装教程：Sileo/Zebra 一键添加官方 APT 软件源、Dopamine Rootless 与 RootHide arm64e 离线 DEB 安装及 SHA-256 校验，以及 60 分钟免费试用开通全流程。">
+  <link rel="canonical" href="https://dongleishi656895.github.io/vcamultra/zh/blog/vcamultra-sileo-setup-free-trial/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="VCamUltra 一键添加 Sileo/Zebra 源与 60 分钟免费试用完整指南">
+  <meta property="og:description" content="3 分钟完成 Sileo/Zebra 加源安装 VCamUltra iOS v0.1.231，并免费体验 60 分钟 1080p60 虚拟相机与 OBS USB 推流。">
+  <meta property="og:url" content="https://dongleishi656895.github.io/vcamultra/zh/blog/vcamultra-sileo-setup-free-trial/">
+  <meta property="og:image" content="https://dongleishi656895.github.io/vcamultra/assets/images/highlight_01_floating_hud_v01231.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "VCamUltra 一键添加 Sileo/Zebra 源与 60 分钟免费试用完整指南",
+    "inLanguage": "zh-CN",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "step": [
+      {"@type": "HowToStep", "name": "确认越狱架构", "text": "核对设备为 Dopamine Rootless (iphoneos-arm64) 或 Dopamine-RootHide (iphoneos-arm64e)。"},
+      {"@type": "HowToStep", "name": "添加 Sileo/Zebra 官方源", "text": "添加 https://dongleishi656895.github.io/vcamultra/ 并安装 VCamUltra iOS v0.1.231。"},
+      {"@type": "HowToStep", "name": "激活 60 分钟免费试用", "text": "在官方收银台领取 60 分钟免费试用，测试 1080p60 虚拟相机与 OBS USB 推流。"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../zh/index.html">VCamUltra iOS</a>
+      <nav>
+        <a href="../../../index.html">Home (EN)</a>
+        <a href="../../../zh/index.html">中文首页</a>
+        <a href="../../../guides/install.html">Install Guide</a>
+        <a href="../../../guides/obs-usb.html">OBS USB Guide</a>
+        <a href="../../../blog/index.html">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <p class="meta">2026-12-20 · Day 4 · 中文 / English Setup Guide · 关键词：VCamUltra 安装教程</p>
+      <h1>VCamUltra 一键添加 Sileo/Zebra 源与 60 分钟免费试用完整指南</h1>
+      <p>想在已越狱 iPhone 上快速体验 <strong>1080p60 虚拟相机</strong>、<strong>4 槽位悬浮 HUD 控播</strong>以及 <strong>OBS USB（usbmuxd）零延迟推流</strong>？本文提供 <strong>VCamUltra iOS v0.1.231</strong> 最标准的 Sileo / Zebra 一键加源方法、离线 <code>.deb</code> 校验安装步骤，以及 <strong>60 分钟全功能免费试用</strong>激活指引。</p>
+
+      <h2>一、安装前先确认设备架构（避免装错包）</h2>
+      <table>
+        <thead>
+          <tr><th>越狱方案</th><th>系统版本范围</th><th>包架构</th><th>对应正式包</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dopamine Rootless（无根 <code>/var/jb</code>）</td>
+            <td>iOS 15.0 ~ 26.x</td>
+            <td><code>iphoneos-arm64</code></td>
+            <td><code>com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb</code></td>
+          </tr>
+          <tr>
+            <td>Dopamine-RootHide（无痕隐藏）</td>
+            <td>iOS 15.0 ~ 18.7.1</td>
+            <td><code>iphoneos-arm64e</code></td>
+            <td><code>com.vcamultra.ios_0.1.231_iphoneos-arm64e-roothide-release.deb</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>二、方式 A：Sileo / Zebra 一键添加官方 APT 源（推荐）</h2>
+      <ol>
+        <li>在越狱设备的 Safari 中打开本页，点击一键加源地址，或在 Sileo / Zebra 的「软件源」右上角点击 <code>+</code> 手动输入：
+          <pre><code>https://dongleishi656895.github.io/vcamultra/</code></pre>
+          <p>Sileo 快捷拉起协议：<code>sileo://source/https://dongleishi656895.github.io/vcamultra/</code></p>
+        </li>
+        <li>等待软件源列表刷新完成，进入 <strong>VCamUltra Official Repo</strong>，Sileo 会自动匹配当前设备架构对应的 <code>v0.1.231</code> 正式包。</li>
+        <li>点击「获取」→「队列」→「确认安装」，完成后点击「重启 SpringBoard（Respring）」即可在桌面与系统相机管线中生效。</li>
+      </ol>
+
+      <h2>三、方式 B：离线 DEB 安装与 SHA-256 完整性校验</h2>
+      <p>若你在内网测试环境或希望通过 SSH 批量部署测试机，可从官网或 OneDrive 镜像下载对应 <code>.deb</code>，先比对官方 SHA-256 再安装：</p>
+      <pre><code># 1. 官方正式包 SHA-256 基准值
+# Rootless (arm64):  fb9e17d6c256e358d0afbf1333f43f90565dae562cf53682e4d4a6a743235b89
+# RootHide (arm64e): d5b2497f741043aabcde2900df8558eb7ab20d0a76ef6c12cb858af5e3fc248b
+
+# 2. 在 iOS 终端 / SSH 中校验并安装（以 Rootless 为例）
+shasum -a 256 com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb
+dpkg -i com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb
+sbreload</code></pre>
+
+      <h2>四、60 分钟免费试用开通与实机验收</h2>
+      <ol>
+        <li>访问官方自助开通页面（<a href="https://pay.huisuyun.online/buy?project=920a296i&lang=zh" target="_blank" rel="noopener">中文通道</a> / <a href="https://pay.huisuyun.online/buy?project=920a296i&lang=en" target="_blank" rel="noopener">Global EN</a>），选择 <strong>60 分钟免费试用</strong>完成账号注册。</li>
+        <li>在 iPhone 上打开 VCamUltra 面板登录账号（硬件 ECID 自动绑定），开启悬浮 HUD 并载入测试视频槽位。</li>
+        <li>打开目标测试 App 或配合 Windows 端 <strong>OBS Portable Studio v2.0</strong> 使用 USB 数据线直连，验收 1080p60 帧率、镜像方向与物理摄像头一键恢复功能。</li>
+      </ol>
+
+      <h2>五、常见安装排错速查</h2>
+      <ul>
+        <li><strong>提示架构不匹配（<code>package architecture does not match system</code>）</strong>：Rootless 环境只能装 <code>arm64</code> 包，RootHide 环境请务必选择 <code>arm64e-roothide</code> 包。</li>
+        <li><strong>安装后未见悬浮 HUD</strong>：在终端执行 <code>sbreload</code> 或通过 Dopamine 重新触发用户空间重启（Userspace Reboot）。</li>
+        <li><strong>Sileo 刷新源超时</strong>：检查设备网络是否能正常访问 GitHub Pages，或改用方式 B 经由 OneDrive 主/备镜像离线安装。</li>
+      </ul>
+
+      <h2>English Quick Summary</h2>
+      <p>Install <strong>VCamUltra iOS v0.1.231</strong> in under 3 minutes by adding <code>https://dongleishi656895.github.io/vcamultra/</code> to <strong>Sileo</strong> or <strong>Zebra</strong> (auto-selects <code>iphoneos-arm64</code> for Dopamine Rootless or <code>iphoneos-arm64e</code> for Dopamine-RootHide), or verify the offline <code>.deb</code> SHA-256 checksum via <code>shasum -a 256</code> and run <code>sbreload</code>. Activate your <strong>60-minute free trial</strong> on the official portal to validate 1080p60 injection and OBS USB streaming before subscribing.</p>
+
+      <section class="card">
+        <h2>官方入口与资料包 / Official Entry Points</h2>
+        <ul>
+          <li><strong>GitHub 官方落地页</strong>：<a href="https://dongleishi656895.github.io/vcamultra/zh/">中文官网</a> · <a href="https://dongleishi656895.github.io/vcamultra/">English Site</a></li>
+          <li><strong>OneDrive 资料包镜像</strong>：<a href="https://1drv.ms/f/c/15FA23FDD4BFA19F/IgBB3TOZDXM5QYIIH-xUQNj5AYfFMdYkNYlHqSgi-72ZP44?e=mvFEZ1" target="_blank" rel="noopener">主用网盘（Primary）</a> · <a href="https://1drv.ms/f/c/dc30489ec882d23e/IgAsL6U5-HJVTYCk8uEaC4-lAeDq2ibIwDoVVxjUSFnVCKs?e=pAOgdV" target="_blank" rel="noopener">备用网盘（Backup）</a></li>
+          <li><strong>Sileo / Zebra 软件源</strong>：<code>https://dongleishi656895.github.io/vcamultra/</code></li>
+          <li><strong>60 分钟免费试用 &amp; 自助开通</strong>：<a href="https://pay.huisuyun.online/buy?project=920a296i&lang=zh" target="_blank" rel="noopener">中文通道（CNY / USDT）</a> · <a href="https://pay.huisuyun.online/buy?project=920a296i&lang=en" target="_blank" rel="noopener">Global Checkout (EN)</a></li>
+          <li><strong>Telegram 官方频道</strong>：<a href="https://t.me/TD168168Z1" target="_blank" rel="noopener">@TD168168Z1</a>（技术支持：<code>dongleishi656895@outlook.com</code>）</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 VCamUltra Official · <a href="../../../blog/index.html">返回博客目录 / Back to Blog</a></p>
+  </footer>
+</body>
+</html>
