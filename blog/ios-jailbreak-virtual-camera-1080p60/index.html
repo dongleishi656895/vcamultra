@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Run a True 1080p60 Virtual Camera on Jailbroken iOS Devices for QA &amp; Streaming | VCamUltra Blog</title>
+  <meta name="description" content="Engineering guide to sustaining a true 1080p60 virtual camera on jailbroken iOS devices (Dopamine Rootless &amp; RootHide arm64e) using VCamUltra iOS v0.1.231, ffmpeg deterministic QA assets, and OBS Portable Studio v2.0 over USB usbmuxd.">
+  <link rel="canonical" href="https://dongleishi656895.github.io/vcamultra/blog/ios-jailbreak-virtual-camera-1080p60/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Run a True 1080p60 Virtual Camera on Jailbroken iOS Devices for QA &amp; Streaming">
+  <meta property="og:description" content="Hardware-accelerated 1080p60 NV12/BGRA frame injection, ffmpeg QA encoding recipes, A12/A13+ device benchmarks, and OBS USB zero-jitter tuning.">
+  <meta property="og:url" content="https://dongleishi656895.github.io/vcamultra/blog/ios-jailbreak-virtual-camera-1080p60/">
+  <meta property="og:image" content="https://dongleishi656895.github.io/vcamultra/assets/images/cover_roothide_en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to Run a True 1080p60 Virtual Camera on Jailbroken iOS Devices for QA & Streaming",
+    "inLanguage": "en",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": { "@type": "Organization", "name": "VCamUltra Official" },
+    "mainEntityOfPage": "https://dongleishi656895.github.io/vcamultra/blog/ios-jailbreak-virtual-camera-1080p60/"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../index.html">VCamUltra iOS</a>
+      <nav>
+        <a href="../../index.html">Home (EN)</a>
+        <a href="../../zh/index.html">中文首页</a>
+        <a href="../../guides/install.html">Install Guide</a>
+        <a href="../../guides/obs-usb.html">OBS USB Guide</a>
+        <a href="../index.html">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <p class="meta">2026-12-22 · Day 5 · EN / ZH Bilingual · Keyword: iOS jailbreak virtual camera 1080p60</p>
+      <h1>How to Run a True 1080p60 Virtual Camera on Jailbroken iOS Devices for QA &amp; Streaming</h1>
+      <p>Many legacy iOS camera hooks advertise Full HD support but quietly throttle down to 24&ndash;30 FPS or trigger thermal throttling within minutes. The culprit is usually CPU-side pixel format conversion, unaligned frame buffers, or naive software scaling. <strong>VCamUltra iOS v0.1.231</strong> avoids these bottlenecks with a hardware-accelerated <strong>1080p60</strong> injection pipeline designed for both mobile multimedia QA teams and multi-camera live operators.</p>
+
+      <h2>1. Why True 1080p60 Requires a Hardware Frame Pipeline</h2>
+      <ul>
+        <li><strong>Native NV12 / BGRA <code>CVPixelBuffer</code> Injection</strong>: Frames are decoded via Apple VideoToolbox hardware decoders and delivered directly into the iOS camera sample buffer callback without CPU readback.</li>
+        <li><strong>Wall-Clock PTS Pacing</strong>: Presentation timestamps track real wall-clock intervals rather than naive loop counters, keeping audio/video sync tight during long-running WebRTC, RTMP, or computer-vision regression suites.</li>
+        <li><strong>4-Slot Preloaded Switching</strong>: Swap between four deterministic test clips or live OBS USB feeds via the SpringBoard floating HUD (<code>VCAMUltraHUD.dylib</code>) without tearing down the active capture session.</li>
+      </ul>
+
+      <h2>2. Supported Silicon &amp; Jailbreak Matrix (v0.1.231)</h2>
+      <table>
+        <thead>
+          <tr><th>Device Tier</th><th>SoC</th><th>Jailbreak Architecture</th><th>Sustained Output</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>iPhone XR / XS</td><td>Apple A12</td><td>Dopamine Rootless / RootHide</td><td>1080p60 (local clip &amp; USB)</td></tr>
+          <tr><td>iPhone 11 Series</td><td>Apple A13</td><td>Dopamine Rootless / RootHide</td><td>1080p60 + 4-slot live HUD</td></tr>
+          <tr><td>iPhone 12&ndash;14 Series</td><td>Apple A14&ndash;A15</td><td>Dopamine Rootless (iOS 15.0&ndash;26.x) / RootHide (15.0&ndash;18.7.1)</td><td>1080p60 low-thermal headroom</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3. Preparing Deterministic 1080p60 QA Test Assets with FFmpeg</h2>
+      <p>For repeatable mobile app QA (QR/barcode scanners, video-call encoder benchmarks, or low-light filter tests), normalize local test clips to constant-frame-rate 60 FPS H.264 with zero B-frames so hardware decoding stays instant and frame-accurate:</p>
+      <pre><code># Convert any source video into a deterministic 1080x1920 60fps portrait QA clip
+ffmpeg -i input.mp4 \
+  -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=60" \
+  -c:v libx264 -profile:v high -level 4.2 -pix_fmt yuv420p \
+  -r 60 -g 60 -bf 0 -b:v 8000k -movflags +faststart \
+  qa_1080p60_portrait.mp4</code></pre>
+      <p>If you are streaming live from Windows instead of looping a local file, launch <strong>VCamUltra OBS Portable Studio v2.0</strong> over USB (<code>usbmuxd</code>) with <code>NVENC/QuickSync H.264</code>, <code>CBR 6000&ndash;8000 Kbps</code>, Keyframe Interval <code>1s</code>, and <code>bframes=0</code>.</p>
+
+      <h2>4. Official Package Verification (SHA-256)</h2>
+      <pre><code># Verify official v0.1.231 packages before installing via Sileo or dpkg
+# Rootless (iphoneos-arm64):  fb9e17d6c256e358d0afbf1333f43f90565dae562cf53682e4d4a6a743235b89
+# RootHide (iphoneos-arm64e): d5b2497f741043aabcde2900df8558eb7ab20d0a76ef6c12cb858af5e3fc248b
+shasum -a 256 com.vcamultra.ios_0.1.231_iphoneos-arm64-release.deb</code></pre>
+
+      <h2>中文核心要点（Chinese Technical Summary）</h2>
+      <p>想在已越狱 iPhone 上实现<strong>真 1080p60 稳定虚拟相机输出</strong>，核心在于避免 CPU 软解与格式转换开销。<strong>VCamUltra iOS v0.1.231</strong> 采用 Apple VideoToolbox 硬件解码与原生 <code>CVPixelBuffer</code>（NV12/BGRA）零拷贝注入，并引入真实挂钟 PTS 同步，在 iPhone XR（A12）/ iPhone 11（A13）及以上设备均可长时间稳跑 60fps。针对移动音视频 QA 测试，建议先用上方 <code>ffmpeg</code> 命令将素材转为恒定 60fps、零 B 帧（<code>-bf 0</code>）的 H.264 文件，或直接通过 <strong>OBS Portable v2.0</strong> 的 USB <code>usbmuxd</code> 通道实时推流。</p>
+
+      <section class="card">
+        <h2>Official Entry Points &amp; 60-Minute Free Trial / 官方入口</h2>
+        <ul>
+          <li><strong>Official Landing Pages</strong>: <a href="https://dongleishi656895.github.io/vcamultra/">English Site</a> · <a href="https://dongleishi656895.github.io/vcamultra/zh/">中文官网</a></li>
+          <li><strong>OneDrive Full Package Mirrors</strong>: <a href="https://1drv.ms/f/c/15FA23FDD4BFA19F/IgBB3TOZDXM5QYIIH-xUQNj5AYfFMdYkNYlHqSgi-72ZP44?e=mvFEZ1" target="_blank" rel="noopener">Primary Mirror</a> · <a href="https://1drv.ms/f/c/dc30489ec882d23e/IgAsL6U5-HJVTYCk8uEaC4-lAeDq2ibIwDoVVxjUSFnVCKs?e=pAOgdV" target="_blank" rel="noopener">Backup Mirror</a></li>
+          <li><strong>Sileo / Zebra APT Repo</strong>: <code>https://dongleishi656895.github.io/vcamultra/</code></li>
+          <li><strong>60-Minute Free Trial &amp; Instant Activation</strong>: <a href="https://pay.huisuyun.online/buy?project=920a296i&lang=en" target="_blank" rel="noopener">Global Checkout (EN)</a> · <a href="https://pay.huisuyun.online/buy?project=920a296i&lang=zh" target="_blank" rel="noopener">中文通道（支持 CNY / USDT）</a></li>
+          <li><strong>Telegram Official Channel</strong>: <a href="https://t.me/TD168168Z1" target="_blank" rel="noopener">@TD168168Z1</a> (Support: <code>dongleishi656895@outlook.com</code>)</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 VCamUltra Official · <a href="../index.html">Back to Blog / 返回博客目录</a></p>
+  </footer>
+</body>
+</html>
